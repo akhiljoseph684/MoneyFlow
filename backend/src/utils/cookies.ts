@@ -6,7 +6,7 @@ export const REFRESH_COOKIE_NAME = 'pmm_refresh_token';
 const cookieBaseOptions = {
   httpOnly: true,
   secure: env.isProduction,
-  sameSite: env.COOKIE_SAMESITE,
+  sameSite: "none",
   path: '/api/auth',
   ...(env.COOKIE_DOMAIN ? { domain: env.COOKIE_DOMAIN } : {}),
 } as const;
