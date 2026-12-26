@@ -1,15 +1,15 @@
-import { Response } from 'express';
-import { env } from '../config/env';
+import { Response } from "express";
+import { env } from "../config/env";
 
-export const REFRESH_COOKIE_NAME = 'pmm_refresh_token';
+export const REFRESH_COOKIE_NAME = "pmm_refresh_token";
 
 const cookieBaseOptions = {
   httpOnly: true,
   secure: env.isProduction,
-  sameSite: "none",
-  path: '/api/auth',
+  sameSite: env.isProduction ? ("none" as const) : ("lax" as const),
+  path: "/api/auth",
   ...(env.COOKIE_DOMAIN ? { domain: env.COOKIE_DOMAIN } : {}),
-} as const;
+};
 
 export function setRefreshTokenCookie(res: Response, token: string): void {
   res.cookie(REFRESH_COOKIE_NAME, token, {
