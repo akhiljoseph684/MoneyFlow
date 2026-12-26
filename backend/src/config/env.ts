@@ -29,6 +29,8 @@ export const env = {
   ...data,
   isProduction: data.NODE_ENV === 'production',
   isTest: data.NODE_ENV === 'test',
-  corsOrigins: data.CORS_ORIGIN.split(',').map((origin) => origin.trim()).filter(Boolean),
+  corsOrigins: data.CORS_ORIGIN.split(',')
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
+    .filter(Boolean),
   refreshTokenExpiryMs: data.REFRESH_TOKEN_EXPIRY_DAYS * 24 * 60 * 60 * 1000,
 };
